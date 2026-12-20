@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SolarScope — Live Day &amp; Night Map, Earth from the Sun and the Solar System</title>
+<meta name="description" content="Real-time day and night world map with twilight zones, subsolar and sublunar points, a 3D globe, a true-position solar system orrery and day/night globes for every planet.">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb020'/%3E%3Cg stroke='%23ffb020' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" class="logo" aria-hidden="true"><circle cx="32" cy="32" r="13" fill="url(#lg)"/><defs><radialGradient id="lg"><stop offset="0" stop-color="#fff4c2"/><stop offset=".6" stop-color="#ffb020"/><stop offset="1" stop-color="#ff7a00"/></radialGradient></defs><ellipse cx="32" cy="32" rx="28" ry="9" fill="none" stroke="#7fb4ff" stroke-width="2" transform="rotate(-20 32 32)"/><circle cx="57" cy="23" r="4" fill="#4f8fe8"/></svg>
+      <div><b>SolarScope</b><small>Sun · Earth · Planets — live</small></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="map" class="active"><span>🗺</span> Day &amp; Night</button>
+      <button role="tab" data-tab="globe"><span>🌍</span> Globe</button>
+      <button role="tab" data-tab="orrery"><span>☀</span> Solar System</button>
+      <button role="tab" data-tab="planets"><span>🪐</span> Planets</button>
+    </nav>
+    <div class="top-actions">
+      <button id="btnShare" class="ghost" title="Copy a link to this exact view and time">🔗 Share</button>
+      <button id="btnFull" class="ghost" title="Full screen (F)">⛶</button>
+      <button id="btnHelp" class="ghost" title="Keyboard shortcuts (?)">?</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ DAY & NIGHT MAP ============ -->
+    <section class="view active" id="view-map">
+      <div class="stage">
+        <canvas id="mapCanvas"></canvas>
+        <div class="tooltip" id="mapTip"></div>
+        <div class="layer-bar" id="mapLayers"></div>
+        <div class="legend">
+          <span><i style="background:#ffffff22"></i>Day</span>
+          <span><i style="background:#2b3f7a"></i>Civil</span>
+          <span><i style="background:#1b2858"></i>Nautical</span>
+          <span><i style="background:#101a3e"></i>Astronomical</span>
+          <span><i style="background:#060b1c"></i>Night</span>
+        </div>
+      </div>
+      <aside class="panel" id="mapPanel"></aside>
+    </section>
+
+    <!-- ============ GLOBE ============ -->
+    <section class="view" id="view-globe">
+      <div class="stage">
+        <canvas id="globeCanvas"></canvas>
+        <div class="tooltip" id="globeTip"></div>
+        <div class="layer-bar" id="globeLayers"></div>
+        <div class="float-btns">
+          <button data-globe="sun">☀ View from the Sun</button>
+          <button data-globe="night">🌑 Night side</button>
+          <button data-globe="moon">☾ View from the Moon</button>
+          <button data-globe="pin">📍 My location</button>
+          <button data-globe="np">⬆ North pole</button>
+          <button data-globe="sp">⬇ South pole</button>
+        </div>
+      </div>
+      <aside class="panel" id="globePanel"></aside>
+    </section>
+
+    <!-- ============ ORRERY ============ -->
+    <section class="view" id="view-orrery">
+      <div class="stage">
+        <canvas id="orreryCanvas"></canvas>
+        <div class="tooltip" id="orreryTip"></div>
+        <div class="layer-bar" id="orreryLayers"></div>
+        <div class="float-btns">
+          <span class="seg" id="scaleSeg"><button data-scale="log" class="on">Log scale</button><button data-scale="sqrt">√ scale</button><button data-scale="true">True scale</button></span>
+          <span class="seg" id="viewSeg"><button data-view="top" class="on">Top</button><button data-view="tilt">Tilted</button><button data-view="edge">Edge-on</button></span>
+          <button id="orbReset">⟲ Reset view</button>
+        </div>
+      </div>
+      <aside class="panel" id="orreryPanel"></aside>
+    </section>
+
+    <!-- ============ PLANETS ============ -->
+    <section class="view" id="view-planets">
+      <div class="stage planet-stage">
+        <div class="planet-chips" id="planetChips"></div>
+        <div class="planet-main">
+          <div class="sphere-wrap">
+            <canvas id="sphereCanvas"></canvas>
+            <div class="sphere-hint">Drag to turn your viewpoint · the Sun lights it from its true direction</div>
+          </div>
+          <div class="pmap-wrap">
+            <h4 id="pmapTitle">Day &amp; night map</h4>
+            <canvas id="pmapCanvas"></canvas>
+            <div class="pmap-legend">☀ subsolar point · dashed line = terminator · longitudes are planetocentric, east-positive (IAU)</div>
+          </div>
+        </div>
+      </div>
+      <aside class="panel" id="planetPanel"></aside>
+    </section>
+  </main>
+
+  <!-- ============ TIME DOCK ============ -->
+  <footer class="dock">
+    <div class="clock">
+      <div class="clock-main" id="clockMain">—</div>
+      <div class="clock-sub" id="clockSub">—</div>
+    </div>
+    <div class="transport">
+      <button id="tBack" title="Step back (←, Shift+← = 1 day)">⏮</button>
+      <button id="tRev" title="Play backwards">◀</button>
+      <button id="tPlay" class="play" title="Play / pause (Space)">❚❚</button>
+      <button id="tFwd" title="Step forward (→)">⏭</button>
+      <button id="tNow" class="now" title="Jump to now (N)">● LIVE</button>
+    </div>
+    <div class="speed">
+      <label>Speed</label>
+      <input type="range" id="speed" min="0" max="11" step="1" value="0">
+      <span id="speedLbl">real time</span>
+    </div>
+    <div class="scrub">
+      <input type="range" id="scrub" min="-1" max="1" step="0.0001" value="0" title="Drag to sweep time">
+      <div class="scrub-lbl"><span>◀ earlier</span><span id="scrubRange">sweep ±1 year</span><span>later ▶</span></div>
+    </div>
+    <div class="dt">
+      <input type="datetime-local" id="dtInput" step="60">
+      <select id="tzSel" title="Time zone used for display">
+        <option value="local">Your time zone</option>
+        <option value="utc">UTC</option>
+        <option value="solar">Solar time at pin</option>
+      </select>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="helpModal" hidden>
+  <div class="modal-card">
+    <h3>Keyboard &amp; mouse</h3>
+    <table>
+      <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Step 1 hour (with <kbd>Shift</kbd>: 1 day, <kbd>Alt</kbd>: 10 min)</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Faster / slower</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Reverse direction</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Back to live time</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>Switch views</td></tr>
+      <tr><td><kbd>F</kbd></td><td>Full screen</td></tr>
+      <tr><td>Click map/globe</td><td>Pin a location: sunrise, sunset, twilight, Sun altitude</td></tr>
+      <tr><td>Drag / wheel</td><td>Rotate, pan and zoom globe and solar system</td></tr>
+      <tr><td>Click a planet</td><td>Select it (double-click: follow it)</td></tr>
+    </table>
+    <p class="muted">Sun: NOAA/Meeus algorithms (≈0.01°). Moon: Meeus ch. 47 main terms (≈0.3°). Planets: JPL Keplerian elements (best 1800–2050). Planet poles and rotation: IAU WGCCRE 2015. Map data: Natural Earth via world-atlas.</p>
+    <button class="close" id="helpClose">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="data/world.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/cities.js"></script>
+<script src="js/core.js"></script>
+<script src="js/earthviews.js"></script>
+<script src="js/orrery.js"></script>
+<script src="js/planets.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
