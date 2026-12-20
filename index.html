@@ -7,6 +7,12 @@
 <meta name="description" content="Real-time day and night world map with twilight zones, subsolar and sublunar points, a 3D globe, a true-position solar system orrery and day/night globes for every planet.">
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ffb020'/%3E%3Cg stroke='%23ffb020' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SolarScope">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,6 +29,7 @@
       <button role="tab" data-tab="planets"><span>🪐</span> Planets</button>
     </nav>
     <div class="top-actions">
+      <button id="btnInstall" class="ghost install" title="Install SolarScope as an app" hidden>⬇ Install app</button>
       <button id="btnShare" class="ghost" title="Copy a link to this exact view and time">🔗 Share</button>
       <button id="btnFull" class="ghost" title="Full screen (F)">⛶</button>
       <button id="btnHelp" class="ghost" title="Keyboard shortcuts (?)">?</button>
@@ -150,6 +157,13 @@
     </table>
     <p class="muted">Sun: NOAA/Meeus algorithms (≈0.01°). Moon: Meeus ch. 47 main terms (≈0.3°). Planets: JPL Keplerian elements (best 1800–2050). Planet poles and rotation: IAU WGCCRE 2015. Map data: Natural Earth via world-atlas.</p>
     <button class="close" id="helpClose">Close</button>
+  </div>
+</div>
+<div class="modal" id="iosModal" hidden>
+  <div class="modal-card">
+    <h3>Install SolarScope on iPhone / iPad</h3>
+    <p>1. Tap the <b>Share</b> button <span style="font-size:18px">⎋</span> in Safari's toolbar.<br>2. Choose <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. SolarScope opens full-screen like any app and works offline.</p>
+    <button class="close" id="iosClose">Got it</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>

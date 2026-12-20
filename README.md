@@ -6,6 +6,19 @@ Open it: **https://gokaran-shukla.github.io/solarscope/**
 
 No build step, no server, no API keys. Everything is computed in your browser from published astronomical algorithms, so it works offline and for any date.
 
+## Install as an app
+
+SolarScope is an installable app (PWA, progressive web app). Once installed it has its own icon, opens in its own window and **works offline**.
+
+| Device | How |
+|---|---|
+| **Android** (Chrome) | Tap **⬇ Install app** at the top of the page, or menu ⋮ → *Install app* |
+| **iPhone / iPad** (Safari) | Share button → *Add to Home Screen* (the ⬇ Install app button shows these steps) |
+| **Windows / Mac / Linux** (Chrome, Edge) | Click **⬇ Install app**, or the install icon in the address bar |
+| **Mac** (Safari 17+) | File → *Add to Dock* |
+
+Long-press (Android) or right-click (desktop) the app icon to jump straight to any of the four views.
+
 ## Views
 
 | View | What you get |
@@ -59,6 +72,7 @@ js/orrery.js        solar system view
 js/planets.js       per-planet illuminated globes and day & night maps
 js/main.js          wiring, controls, URL state, keyboard
 js/cities.js        ~200 cities for search and night lights
+manifest.webmanifest, sw.js, icons/   installable app + offline support
 vendor/             d3 v7, topojson-client
 data/world.js       Natural Earth coastlines and borders
 ```

@@ -167,5 +167,21 @@
   });
 
   window.addEventListener('hashchange', () => { readHash(); setTab(S.tab); syncDock(); });
+  /* ---------- installable app (PWA) ---------- */
+  const inst = $('#btnInstall');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let deferred = null;
+  if (!standalone && isIOS) inst.hidden = false;
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone) inst.hidden = false; });
+  window.addEventListener('appinstalled', () => { inst.hidden = true; toast('SolarScope installed — find it with your other apps'); });
+  inst.onclick = async () => {
+    if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; inst.hidden = true; }
+    else if (isIOS) $('#iosModal').hidden = false;
+    else toast('Use your browser menu → “Install app” / “Add to Home screen”');
+  };
+  $('#iosClose').onclick = () => $('#iosModal').hidden = true;
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+
   window.__SS_READY = true;
 })();
