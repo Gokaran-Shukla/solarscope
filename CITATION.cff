@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "SolarScope: live day–night map and interactive Solar System"
+abstract: "Live day & night map, Earth seen from the Sun, and the whole Solar System — in one interactive page."
+authors:
+  - family-names: Shukla
+    given-names: Gokaran
+    orcid: "https://orcid.org/0000-0001-9332-3332"
+repository-code: "https://github.com/Gokaran-Shukla/solarscope"
+url: "https://gokaran-shukla.github.io/solarscope/"

@@ -1,0 +1,23 @@
+{
+  "title": "SolarScope: live day–night map and interactive Solar System",
+  "upload_type": "software",
+  "description": "Live day & night map, Earth seen from the Sun, and the whole Solar System — in one interactive page.",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332",
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/solarscope",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io/solarscope/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
